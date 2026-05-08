@@ -1,0 +1,558 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Heart of Gold Ventures, LLC | Software Development &amp; Product Consulting</title>
+  <meta name="description" content="AI development, full-stack web, mobile app development, and product management consulting from a 20-year Google engineering and PM veteran.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <style>
+    /* ─── Variables ─────────────────────────────────────── */
+    :root {
+      --dark:        #0f172a;
+      --text:        #334155;
+      --text-light:  #64748b;
+      --gold:        #d97706;
+      --gold-hover:  #b45309;
+      --gold-bg:     #fffbeb;
+      --gold-border: #fde68a;
+      --bg:          #ffffff;
+      --bg-alt:      #f8fafc;
+      --border:      #e2e8f0;
+      --radius:      12px;
+      --font:        'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+
+    /* ─── Reset ─────────────────────────────────────────── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: var(--font);
+      color: var(--text);
+      background: var(--bg);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* ─── Shared layout ─────────────────────────────────── */
+    .inner           { max-width: 1100px; margin: 0 auto; }
+    .section-label   { font-size: .75rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--gold); margin-bottom: .6rem; }
+    .section-title   { font-size: clamp(1.8rem, 3.5vw, 2.6rem); font-weight: 800; color: var(--dark); letter-spacing: -.02em; line-height: 1.15; margin-bottom: 1rem; }
+    .section-sub     { font-size: 1.05rem; color: var(--text-light); max-width: 580px; line-height: 1.75; }
+
+    /* ─── Navigation ────────────────────────────────────── */
+    nav {
+      position: sticky; top: 0; z-index: 100;
+      background: rgba(15,23,42,.97);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid rgba(217,119,6,.25);
+      padding: 0 2rem;
+    }
+    .nav-inner {
+      max-width: 1100px; margin: 0 auto;
+      display: flex; align-items: center; justify-content: space-between;
+      height: 64px;
+    }
+    .nav-logo {
+      display: flex; align-items: center; gap: .5rem;
+      font-size: 1rem; font-weight: 700; color: #fff;
+      text-decoration: none; white-space: nowrap;
+    }
+    .nav-logo img { mix-blend-mode: screen; }
+    .nav-links { display: flex; align-items: center; gap: 2rem; list-style: none; }
+    .nav-links a {
+      font-size: .9rem; font-weight: 500; color: #cbd5e1;
+      text-decoration: none; transition: color .2s;
+    }
+    .nav-links a:hover { color: #fcd34d; }
+    .btn-nav {
+      background: var(--gold); color: #fff !important;
+      padding: .5rem 1.25rem; border-radius: 6px;
+      transition: background .2s !important;
+    }
+    .btn-nav:hover { background: var(--gold-hover) !important; }
+
+    /* ─── Hero ──────────────────────────────────────────── */
+    .hero {
+      background: var(--dark);
+      padding: 6rem 2rem 6.5rem;
+      text-align: center;
+    }
+    .hero-inner { max-width: 760px; margin: 0 auto; }
+    .hero-badge {
+      display: inline-block;
+      background: rgba(217,119,6,.18);
+      color: #fcd34d;
+      border: 1px solid rgba(217,119,6,.35);
+      padding: .35rem 1.1rem; border-radius: 100px;
+      font-size: .82rem; font-weight: 600; letter-spacing: .02em;
+      margin-bottom: 2rem;
+    }
+    .hero h1 {
+      font-size: clamp(2.4rem, 6vw, 3.8rem);
+      font-weight: 800; line-height: 1.1;
+      letter-spacing: -.03em; color: #fff;
+      margin-bottom: 1.5rem;
+    }
+    .hero h1 em { font-style: normal; color: #fcd34d; }
+    .hero p {
+      font-size: 1.15rem; color: #94a3b8;
+      line-height: 1.75; max-width: 600px;
+      margin: 0 auto 2.5rem;
+    }
+    .btn-hero {
+      display: inline-flex; align-items: center; gap: .5rem;
+      background: var(--gold); color: #fff;
+      padding: .9rem 2rem; border-radius: 8px;
+      font-size: 1rem; font-weight: 600; text-decoration: none;
+      transition: background .2s, transform .15s;
+    }
+    .btn-hero:hover { background: var(--gold-hover); transform: translateY(-1px); }
+
+    /* ─── Services ──────────────────────────────────────── */
+    #services { background: var(--bg-alt); padding: 5rem 2rem; }
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 1.5rem; margin-top: 3rem;
+    }
+    .service-card {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 2rem;
+      transition: box-shadow .2s, transform .2s;
+    }
+    .service-card:hover { box-shadow: 0 10px 36px rgba(0,0,0,.09); transform: translateY(-3px); }
+    .service-icon {
+      width: 50px; height: 50px;
+      background: var(--gold-bg); border-radius: 10px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.5rem; margin-bottom: 1.25rem;
+    }
+    .service-card h3 { font-size: 1.05rem; font-weight: 700; color: var(--dark); margin-bottom: .6rem; }
+    .service-card p { font-size: .92rem; color: var(--text-light); line-height: 1.75; }
+
+    /* ─── About ─────────────────────────────────────────── */
+    #about { padding: 5rem 2rem; }
+    .about-grid {
+      display: grid; grid-template-columns: 1fr 1fr;
+      gap: 4rem; align-items: center;
+    }
+    .about-text p { color: var(--text); line-height: 1.85; margin-bottom: 1.1rem; font-size: .98rem; }
+    .about-text p:last-child { margin-bottom: 0; }
+    .creds-card {
+      background: var(--dark); color: #fff;
+      border-radius: var(--radius);
+      padding: 2.25rem;
+    }
+    .creds-card h4 {
+      font-size: .75rem; font-weight: 700; letter-spacing: .1em;
+      text-transform: uppercase; color: #fcd34d; margin-bottom: 1.5rem;
+    }
+    .cred-item {
+      display: flex; align-items: flex-start; gap: .75rem;
+      margin-bottom: 1.1rem; font-size: .92rem; line-height: 1.55;
+    }
+    .cred-item:last-child { margin-bottom: 0; }
+    .cred-check {
+      width: 20px; height: 20px; min-width: 20px;
+      background: rgba(217,119,6,.25); border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      margin-top: .05rem;
+    }
+    .cred-check svg { width: 11px; height: 11px; color: #fcd34d; }
+    .cred-strong { font-weight: 600; color: #fff; display: block; }
+    .cred-sub { color: #94a3b8; font-size: .85rem; }
+
+    /* ─── Open Source ───────────────────────────────────── */
+    #opensource { background: var(--bg-alt); padding: 5rem 2rem; }
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 1.5rem; margin-top: 3rem;
+    }
+    .project-card {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.75rem;
+      text-decoration: none; display: block;
+      transition: box-shadow .2s, transform .2s;
+    }
+    .project-card:hover { box-shadow: 0 10px 36px rgba(0,0,0,.09); transform: translateY(-3px); }
+    .project-card-header { display: flex; align-items: center; gap: .75rem; margin-bottom: .9rem; }
+    .project-card-header svg { color: var(--text-light); flex-shrink: 0; }
+    .project-card h3 { font-size: 1rem; font-weight: 700; color: var(--dark); }
+    .project-card p { font-size: .9rem; color: var(--text-light); line-height: 1.75; margin-bottom: 1rem; }
+    .tag {
+      display: inline-block;
+      background: #f1f5f9; color: var(--text);
+      padding: .2rem .65rem; border-radius: 4px;
+      font-size: .75rem; font-weight: 500;
+      margin-right: .35rem; margin-top: .3rem;
+    }
+    .gh-profile-link {
+      display: inline-flex; align-items: center; gap: .5rem;
+      margin-top: 2.25rem;
+      color: var(--gold); font-weight: 600; font-size: .9rem;
+      text-decoration: none;
+    }
+    .gh-profile-link:hover { color: var(--gold-hover); text-decoration: underline; }
+
+    /* ─── Contact ───────────────────────────────────────── */
+    #contact { padding: 5rem 2rem; }
+    .contact-grid {
+      display: grid; grid-template-columns: 1fr 1.2fr;
+      gap: 4rem; align-items: start;
+    }
+    .contact-text p { color: var(--text-light); line-height: 1.8; margin-bottom: 1.75rem; font-size: .97rem; }
+    .contact-detail {
+      display: flex; align-items: center; gap: .75rem;
+      font-size: .92rem; color: var(--text); margin-bottom: .9rem;
+    }
+    .contact-detail svg { color: var(--gold); flex-shrink: 0; }
+    .contact-detail a { color: var(--gold); text-decoration: none; }
+    .contact-detail a:hover { text-decoration: underline; }
+
+    /* form */
+    form { display: flex; flex-direction: column; gap: 1.1rem; }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+    .form-group { display: flex; flex-direction: column; gap: .35rem; }
+    label { font-size: .82rem; font-weight: 600; color: var(--dark); }
+    input, textarea, select {
+      padding: .75rem 1rem;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-family: var(--font); font-size: .93rem; color: var(--dark);
+      background: var(--bg);
+      outline: none; transition: border-color .2s, box-shadow .2s;
+      width: 100%;
+    }
+    input:focus, textarea:focus, select:focus {
+      border-color: var(--gold);
+      box-shadow: 0 0 0 3px rgba(217,119,6,.12);
+    }
+    textarea { resize: vertical; min-height: 130px; }
+    select { cursor: pointer; }
+    .btn-submit {
+      align-self: flex-start;
+      background: var(--gold); color: #fff;
+      padding: .875rem 2rem; border-radius: 8px;
+      font-family: var(--font); font-size: 1rem; font-weight: 600;
+      border: none; cursor: pointer;
+      transition: background .2s, transform .15s;
+    }
+    .btn-submit:hover { background: var(--gold-hover); transform: translateY(-1px); }
+    .form-note { font-size: .78rem; color: var(--text-light); margin-top: -.25rem; }
+
+    /* ─── Footer ────────────────────────────────────────── */
+    footer {
+      background: var(--dark); color: #64748b;
+      padding: 2.75rem 2rem; text-align: center;
+    }
+    .footer-logo {
+      display: inline-flex; align-items: center; gap: .5rem;
+      font-size: .95rem; font-weight: 700; color: #fff;
+      text-decoration: none; margin-bottom: .75rem;
+    }
+    footer p { font-size: .82rem; }
+    footer a { color: #fcd34d; text-decoration: none; }
+    footer a:hover { text-decoration: underline; }
+
+    /* ─── Responsive ────────────────────────────────────── */
+    @media (max-width: 900px) {
+      .about-grid, .contact-grid { grid-template-columns: 1fr; gap: 2.5rem; }
+    }
+    @media (max-width: 640px) {
+      nav { padding: 0 1.25rem; }
+      .nav-links { display: none; }
+      .hero, #services, #about, #opensource, #contact { padding-left: 1.25rem; padding-right: 1.25rem; }
+      .form-row { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ══ NAVIGATION ═══════════════════════════════════════ -->
+  <nav aria-label="Main navigation">
+    <div class="nav-inner">
+      <a href="#" class="nav-logo">
+        <!-- Logo: drop logo.png into this folder and it will appear here automatically -->
+        <img src="logo.png" alt="Heart of Gold Ventures logo" height="36"
+             onerror="this.style.display='none'; this.nextElementSibling.style.display='inline-block'">
+        <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" style="display:none">
+          <path d="M12 21.593c-5.63-5.539-11-10.297-11-14.402 0-3.791 3.068-5.191 5.281-5.191 1.312 0 4.151.501 5.719 4.457 1.59-3.968 4.464-4.447 5.726-4.447 2.54 0 5.274 1.621 5.274 5.181 0 4.069-5.136 8.625-11 14.402z" fill="#d97706"/>
+        </svg>
+        Heart of Gold Ventures
+      </a>
+      <ul class="nav-links">
+        <li><a href="#services">Services</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#opensource">Open Source</a></li>
+        <li><a href="#contact" class="btn-nav">Get in Touch</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- ══ HERO ═════════════════════════════════════════════ -->
+  <header class="hero">
+    <div class="hero-inner">
+      <div class="hero-badge">Available for project work &nbsp;·&nbsp; US-based</div>
+      <h1>Expert software.<br><em>Delivered with experience.</em></h1>
+      <p>AI development, full-stack engineering, mobile apps, and product strategy — from a 20-year Google engineering and PM veteran turned independent consultant.</p>
+      <a href="#contact" class="btn-hero">
+        Start a conversation
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+      </a>
+    </div>
+  </header>
+
+  <!-- ══ SERVICES ══════════════════════════════════════════ -->
+  <section id="services" aria-labelledby="services-heading">
+    <div class="inner">
+      <div class="section-label">What I Do</div>
+      <h2 class="section-title" id="services-heading">Services</h2>
+      <p class="section-sub">I partner with startups and growing businesses to design, build, and ship software that matters.</p>
+
+      <div class="services-grid">
+
+        <article class="service-card">
+          <div class="service-icon" aria-hidden="true">🤖</div>
+          <h3>AI Development</h3>
+          <p>LLM integration, AI-powered product features, agent workflows, and custom tooling. I help teams move from "AI experiment" to production-ready, shippable product.</p>
+        </article>
+
+        <article class="service-card">
+          <div class="service-icon" aria-hidden="true">🌐</div>
+          <h3>Full-Stack Web Development</h3>
+          <p>End-to-end web applications built for scale — from architecture and API design to front-end interfaces that users actually enjoy using.</p>
+        </article>
+
+        <article class="service-card">
+          <div class="service-icon" aria-hidden="true">📱</div>
+          <h3>Mobile App Development</h3>
+          <p>Native and cross-platform applications for iOS and Android, built with the care and engineering rigor that modern users expect.</p>
+        </article>
+
+        <article class="service-card">
+          <div class="service-icon" aria-hidden="true">🧭</div>
+          <h3>Product Management Consulting</h3>
+          <p>Strategic product advice, roadmap development, and execution support. Benefit from two decades of PM leadership at Google's scale, applied to your team's challenges.</p>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ══ ABOUT ══════════════════════════════════════════════ -->
+  <section id="about" aria-labelledby="about-heading">
+    <div class="inner">
+      <div class="about-grid">
+
+        <div class="about-text">
+          <div class="section-label">About</div>
+          <h2 class="section-title" id="about-heading">Twenty years at Google.<br>Now building for you.</h2>
+          <p>I'm Chris, the founder of Heart of Gold Ventures. I spent 20 years at Google working as both a software engineer and product manager — shipping products and features used by millions of people worldwide.</p>
+          <p>In 2025, I started Heart of Gold Ventures to bring that same level of craft, technical rigor, and strategic thinking to companies that don't have access to a Google-scale engineering team.</p>
+          <p>Whether you need a technical co-founder for a sprint, an experienced voice in your product strategy review, or someone to build and ship your next big feature — I can help you get there.</p>
+        </div>
+
+        <div class="creds-card" aria-label="Credentials">
+          <h4>Background &amp; Expertise</h4>
+
+          <div class="cred-item">
+            <div class="cred-check" aria-hidden="true">
+              <svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="2 6 5 9 10 3"/></svg>
+            </div>
+            <div>
+              <span class="cred-strong">20 years at Google</span>
+              <span class="cred-sub">Engineering and product leadership</span>
+            </div>
+          </div>
+
+          <div class="cred-item">
+            <div class="cred-check" aria-hidden="true">
+              <svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="2 6 5 9 10 3"/></svg>
+            </div>
+            <div>
+              <span class="cred-strong">Dual SWE + PM expertise</span>
+              <span class="cred-sub">Rare combination of building and shipping</span>
+            </div>
+          </div>
+
+          <div class="cred-item">
+            <div class="cred-check" aria-hidden="true">
+              <svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="2 6 5 9 10 3"/></svg>
+            </div>
+            <div>
+              <span class="cred-strong">AI &amp; modern web stack</span>
+              <span class="cred-sub">LLMs, full-stack, mobile — hands-on</span>
+            </div>
+          </div>
+
+          <div class="cred-item">
+            <div class="cred-check" aria-hidden="true">
+              <svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="2 6 5 9 10 3"/></svg>
+            </div>
+            <div>
+              <span class="cred-strong">Products at Google scale</span>
+              <span class="cred-sub">Shipped to millions of users worldwide</span>
+            </div>
+          </div>
+
+          <div class="cred-item">
+            <div class="cred-check" aria-hidden="true">
+              <svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="2 6 5 9 10 3"/></svg>
+            </div>
+            <div>
+              <span class="cred-strong">Heart of Gold Ventures — est. 2025</span>
+              <span class="cred-sub">Available for project &amp; consulting work</span>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ══ OPEN SOURCE ════════════════════════════════════════ -->
+  <section id="opensource" aria-labelledby="oss-heading">
+    <div class="inner">
+      <div class="section-label">Open Source</div>
+      <h2 class="section-title" id="oss-heading">Projects</h2>
+      <p class="section-sub">A sample of open source work. More on GitHub.</p>
+
+      <div class="projects-grid">
+
+        <a href="https://github.com/cahenesy/projectionlab-assistant" target="_blank" rel="noopener noreferrer" class="project-card">
+          <div class="project-card-header">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/></svg>
+            <h3>projectionlab-assistant</h3>
+          </div>
+          <p>A Chrome extension that brings AI/LLM capabilities to ProjectionLab, the popular financial planning tool. Talk to your preferred AI model about your financial plan, ask questions, and apply changes in natural language.</p>
+          <div>
+            <span class="tag">Chrome Extension</span>
+            <span class="tag">AI / LLM</span>
+            <span class="tag">JavaScript</span>
+          </div>
+        </a>
+
+        <!-- Update this card with your second project -->
+        <a href="https://github.com/cahenesy" target="_blank" rel="noopener noreferrer" class="project-card">
+          <div class="project-card-header">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/></svg>
+            <h3>More projects →</h3>
+          </div>
+          <p>View all open source projects on GitHub, including additional work in AI, web development, and developer tooling.</p>
+          <div>
+            <span class="tag">github.com/cahenesy</span>
+          </div>
+        </a>
+
+      </div>
+
+      <a href="https://github.com/cahenesy" target="_blank" rel="noopener noreferrer" class="gh-profile-link">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/></svg>
+        View all projects on GitHub
+      </a>
+    </div>
+  </section>
+
+  <!-- ══ CONTACT ════════════════════════════════════════════ -->
+  <section id="contact" aria-labelledby="contact-heading">
+    <div class="inner">
+      <div class="contact-grid">
+
+        <div class="contact-text">
+          <div class="section-label">Contact</div>
+          <h2 class="section-title" id="contact-heading">Let's work together</h2>
+          <p>Have a project in mind, a problem to solve, or just want to talk through ideas? I'd love to hear from you. I typically respond within one business day.</p>
+
+          <div class="contact-detail">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+            <a href="mailto:info@heartofgoldventures.com">info@heartofgoldventures.com</a>
+          </div>
+
+          <div class="contact-detail">
+            <!-- LinkedIn icon -->
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/></svg>
+            <a href="https://www.linkedin.com/in/chrishenesy76" target="_blank" rel="noopener noreferrer">linkedin.com/in/chrishenesy76</a>
+          </div>
+
+          <div class="contact-detail">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/></svg>
+            <a href="https://github.com/cahenesy" target="_blank" rel="noopener noreferrer">github.com/cahenesy</a>
+          </div>
+        </div>
+
+        <!--
+          CONTACT FORM — powered by Formspree (free tier available at formspree.io)
+          Setup: 1) Create a free account at formspree.io
+                 2) Create a new form and copy your form ID
+                 3) Replace YOUR_FORM_ID below with your actual form ID
+                    e.g. action="https://formspree.io/f/xabc1234"
+        -->
+        <form action="https://formspree.io/f/YOUR_FORM_ID" method="POST" novalidate>
+          <div class="form-row">
+            <div class="form-group">
+              <label for="name">Your name</label>
+              <input type="text" id="name" name="name" placeholder="Jane Smith" required autocomplete="name">
+            </div>
+            <div class="form-group">
+              <label for="email">Email address</label>
+              <input type="email" id="email" name="email" placeholder="jane@company.com" required autocomplete="email">
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="company">Company <span style="color:var(--text-light);font-weight:400">(optional)</span></label>
+            <input type="text" id="company" name="company" placeholder="Acme Corp" autocomplete="organization">
+          </div>
+
+          <div class="form-group">
+            <label for="service">What can I help with?</label>
+            <select id="service" name="service">
+              <option value="">Select a service…</option>
+              <option value="ai">AI Development</option>
+              <option value="web">Full-Stack Web Development</option>
+              <option value="mobile">Mobile App Development</option>
+              <option value="pm">Product Management Consulting</option>
+              <option value="other">Something else</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="message">Tell me about your project</label>
+            <textarea id="message" name="message" placeholder="What are you building? What's the problem you're trying to solve?" required></textarea>
+          </div>
+
+          <!-- Honeypot spam field — hidden from users -->
+          <input type="text" name="_gotcha" style="display:none" tabindex="-1" autocomplete="off">
+
+          <button type="submit" class="btn-submit">Send message →</button>
+          <p class="form-note">No spam. Your info is used only to respond to your inquiry.</p>
+        </form>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ══ FOOTER ════════════════════════════════════════════ -->
+  <footer>
+    <a href="#" class="footer-logo">
+      <svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M12 21.593c-5.63-5.539-11-10.297-11-14.402 0-3.791 3.068-5.191 5.281-5.191 1.312 0 4.151.501 5.719 4.457 1.59-3.968 4.464-4.447 5.726-4.447 2.54 0 5.274 1.621 5.274 5.181 0 4.069-5.136 8.625-11 14.402z" fill="#d97706"/>
+      </svg>
+      Heart of Gold Ventures, LLC
+    </a>
+    <p>&copy; 2025 Heart of Gold Ventures, LLC &nbsp;&middot;&nbsp; <a href="mailto:info@heartofgoldventures.com">info@heartofgoldventures.com</a></p>
+  </footer>
+
+</body>
+</html>
